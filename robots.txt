@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://byteglass.eu/sitemap.xml

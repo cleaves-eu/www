@@ -1,0 +1,10 @@
+# byteglass.eu is the address (baseURL): www.byteglass.eu, byteglass.de and www.byteglass.de forward to it. In Plesk,
+# byteglass.eu is the website; byteglass.de is a domain of its own whose folder holds only a forwarding .htaccess (not in
+# this repository), so the byteglass.de rule here only matters if it ever points at this site (docs/deployment.md §6).
+# Let's Encrypt validation under /.well-known/ is left alone.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^(www\.byteglass\.eu|(www\.)?byteglass\.de)$ [NC]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule ^ https://byteglass.eu%{REQUEST_URI} [R=301,L]
+</IfModule>
